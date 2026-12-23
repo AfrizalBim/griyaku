@@ -1,0 +1,50 @@
+{
+    "name": "GriyaKu Laravel Development",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "app",
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind",
+
+    "forwardPorts": [
+        8000,
+        5173,
+        9003
+    ],
+
+    "portsAttributes": {
+        "8000": {
+            "label": "Laravel",
+            "onAutoForward": "notify"
+        },
+        "5173": {
+            "label": "Vite",
+            "onAutoForward": "notify"
+        },
+        "9003": {
+            "label": "Xdebug",
+            "onAutoForward": "silent"
+        }
+    },
+
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": {
+            "version": "22"
+        }
+    },
+
+    "postCreateCommand": "composer install",
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "bmewburn.vscode-intelephense-client",
+                "xdebug.php-debug",
+                "onecentlin.laravel-blade",
+                "amiralizadeh9480.laravel-extra-intellisense"
+            ]
+        }
+    },
+
+    "remoteUser": "vscode"
+}
