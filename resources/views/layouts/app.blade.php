@@ -43,7 +43,7 @@
                 <a href="{{ route('properti.index', ['kategori' => $kategori->id]) }}">{{ $kategori->nama }}</a>
             @endforeach
         </div>
-        <div><h3>Hubungi kami</h3><p>Mrican,Kota Kediri, Jawa Timur<br>griyaku67@gmail.com<br>0812-3153-7241</p></div>
+        <div><h3>Hubungi kami</h3><p>Kediri, Jawa Timur<br>griyaku67@gmail.com<br>0812-3153-7002</p></div>
     </div>
     <p class="copy wrap">&copy; {{ date('Y') }} GriyaKu. Semua hak dilindungi.</p>
 </footer>

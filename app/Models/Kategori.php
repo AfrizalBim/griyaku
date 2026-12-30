@@ -21,7 +21,7 @@ class Kategori extends Model
     {
         return Attribute::get(fn () => $this->gambar
             ? asset('storage/' . $this->gambar)
-            : asset('images/' . Str::slug($this->nama) . '.svg'));
+            : asset('images/' . Str::slug($this->nama) . '.jpg'));
     }
 
     public static function ambilDenganJumlahProperti()

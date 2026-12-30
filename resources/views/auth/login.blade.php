@@ -23,6 +23,11 @@
                 <p class="form-error" role="alert">{{ $message }}</p>
             @enderror
 
+            <label class="remember">
+                <input type="checkbox" name="ingat_saya" value="1" @checked(old('ingat_saya'))>
+                Ingat saya
+            </label>
+
             <button class="btn">Login</button>
         </form>
 

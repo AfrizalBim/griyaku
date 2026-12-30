@@ -12,7 +12,6 @@ class DatabaseSeeder extends Seeder
             KategoriSeeder::class,
             WilayahSeeder::class,
             UserSeeder::class,
-            PropertiSeeder::class,
         ]);
     }
 }

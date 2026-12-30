@@ -655,6 +655,21 @@ h2 {
 .password-toggle[aria-pressed='true'] .icon-hide {
     display: block;
 }
+.auth-form label.remember {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 4px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.auth-form .remember input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    accent-color: #0b6f3c;
+}
 .auth-form .btn {
     align-self: center;
     width: min(270px, 100%);
