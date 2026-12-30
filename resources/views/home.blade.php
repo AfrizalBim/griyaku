@@ -5,46 +5,46 @@
     <div class="wrap">
         <h1>Temukan Rumah Idaman Kalian</h1>
         <p>Rumah, apartemen, ruko, dan tanah pilihan dalam satu tempat.</p>
-        <form action="{{ route('home') }}#properti" method="get" class="search">
-            <select name="kategori" aria-label="Kategori">
-                <option value="">Semua kategori</option>
-                @foreach ($categories as $c)
-                    <option @selected(request('kategori') === $c['name'])>{{ $c['name'] }}</option>
-                @endforeach
-            </select>
-            <select name="lokasi" aria-label="Lokasi">
-                <option value="">Semua lokasi</option>
-                @foreach ($cities as $city)
-                    <option @selected(request('lokasi') === $city)>{{ $city }}</option>
-                @endforeach
-            </select>
-            <input type="search" name="q" value="{{ request('q') }}" placeholder="Kata kunci" aria-label="Kata kunci">
-            <button class="btn">Cari</button>
-        </form>
+        @include('partials.search-form', ['tujuanPencarian' => route('home') . '#properti'])
     </div>
 </section>
 
 <section class="wrap block" id="kategori">
     <h2>Kategori Properti</h2>
     <div class="cats">
-        @foreach ($categories as $c)
-            <a class="cat {{ $c['image'] }}" href="{{ route('home', ['kategori' => $c['name']]) }}#properti"
-               style="background-image:url('{{ asset('images/'.$c['image'].'.svg') }}')">
-                <strong>{{ $c['name'] }}</strong>
-                <span>{{ $c['total'] }} Properti &rarr;</span>
+        @foreach ($daftarKategori as $kategori)
+            <a class="cat" href="{{ route('properti.index', ['kategori' => $kategori->id]) }}"
+               style="background-image:url('{{ $kategori->gambar_url }}')">
+                <strong>{{ $kategori->nama }}</strong>
+                <span>{{ $kategori->jumlah_properti }} Properti <x-icon.arrow-right /></span>
             </a>
         @endforeach
     </div>
 </section>
 
 <section class="wrap block" id="properti">
-    <h2>Properti Terbaru</h2>
-    <div class="list">
-        @forelse ($properties as $property)
-            @include('partials.property-card')
-        @empty
-            <p>Properti tidak ditemukan. <a href="{{ route('home') }}#properti">Tampilkan semua</a></p>
-        @endforelse
-    </div>
+    @if ($hasilPencarian)
+        <h2>Hasil Pencarian</h2>
+        <div class="list">
+            @forelse ($hasilPencarian as $properti)
+                @include('partials.property-card')
+            @empty
+                <p>Properti tidak ditemukan. <a href="{{ route('home') }}#properti">Tampilkan semua</a></p>
+            @endforelse
+        </div>
+        @include('partials.pagination', ['daftarHalaman' => $hasilPencarian])
+    @else
+        <h2>Properti Terbaru</h2>
+        @if ($daftarPropertiTerbaru->isEmpty())
+            <p>Belum ada properti yang tayang.</p>
+        @else
+            <div class="carousel" tabindex="0" role="region" aria-label="Properti terbaru, geser ke samping">
+                @foreach ($daftarPropertiTerbaru as $properti)
+                    @include('partials.property-card')
+                @endforeach
+            </div>
+            <a href="{{ route('properti.index') }}" class="btn see-all">Lihat Semua</a>
+        @endif
+    @endif
 </section>
 @endsection

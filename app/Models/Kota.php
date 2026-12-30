@@ -19,4 +19,11 @@ class Kota extends Model
     {
         return $this->hasMany(Kecamatan::class);
     }
+
+    public static function ambilYangMemilikiProperti()
+    {
+        return static::whereHas('kecamatan.properti', fn ($query) => $query->tampil())
+            ->orderBy('nama')
+            ->get();
+    }
 }

@@ -11,14 +11,13 @@
 <header class="nav">
     <div class="wrap">
         <a href="{{ route('home') }}" class="brand"><img src="{{ asset('images/logo.svg') }}" alt="">GriyaKu</a>
-        <button class="toggle" aria-label="Buka menu" onclick="document.body.classList.toggle('open')">&#9776;</button>
+        <button class="toggle" aria-label="Buka menu" type="button" aria-expanded="false">&#9776;</button>
         <nav>
-            <a href="{{ route('home') }}" class="active">Home</a>
-            <a href="#properti">Property</a>
-            <a href="#kategori">Galery</a>
+            <a href="{{ route('home') }}" @class(['active' => request()->routeIs('home')])>Home</a>
+            <a href="{{ route('properti.index') }}" @class(['active' => request()->routeIs('properti.*')])>Property</a>
+            <a href="{{ route('home') }}#kategori">Galery</a>
             <a href="#tentang">About Us</a>
-            <a href="#kontak">Contact</a>
-            <span class="auth"><a href="#" class="btn outline">Login</a><a href="#" class="btn">Registrasi</a></span>
+            <span class="auth"><a href="#" class="btn outline">Login</a><a href="#" class="btn">Register</a></span>
         </nav>
     </div>
 </header>
@@ -31,11 +30,17 @@
             <a href="{{ route('home') }}" class="brand"><img src="{{ asset('images/logo.svg') }}" alt="">GriyaKu</a>
             <p>GriyaKu membantu Anda mencari, membandingkan, dan menemukan properti yang sesuai dengan kebutuhan dan anggaran keluarga.</p>
         </div>
-        <div><h3>Kategori</h3><a href="#kategori">Rumah</a><a href="#kategori">Apartemen</a><a href="#kategori">Ruko</a><a href="#kategori">Tanah</a></div>
+        <div>
+            <h3>Kategori</h3>
+            @foreach ($daftarKategori ?? [] as $kategori)
+                <a href="{{ route('properti.index', ['kategori' => $kategori->id]) }}">{{ $kategori->nama }}</a>
+            @endforeach
+        </div>
         <div><h3>Bantuan</h3><a href="#">Cara membeli</a><a href="#">Pasang iklan</a><a href="#">Kebijakan privasi</a></div>
         <div><h3>Hubungi kami</h3><p>Jl. Contoh No. 10, Jawa Timur<br>halo@griyaku.test<br>0812-0000-0000</p></div>
     </div>
     <p class="copy wrap">&copy; {{ date('Y') }} GriyaKu. Semua hak dilindungi.</p>
 </footer>
+<script src="{{ asset('js/griyaku.js') }}" defer></script>
 </body>
 </html>

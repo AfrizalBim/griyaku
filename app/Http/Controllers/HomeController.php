@@ -2,35 +2,54 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kategori;
+use App\Models\Kota;
+use App\Models\Properti;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 class HomeController extends Controller
 {
+    private const JUMLAH_PROPERTI_TERBARU = 5;
+
+    private const JUMLAH_HASIL_PER_HALAMAN = 10;
+
     public function index(Request $request)
     {
-        // Data dummy. Nanti ganti dengan query Eloquent.
-        $categories = [
-            ['name' => 'Rumah', 'image' => 'rumah', 'total' => 100],
-            ['name' => 'Apartemen', 'image' => 'apartemen', 'total' => 100],
-            ['name' => 'Ruko', 'image' => 'ruko', 'total' => 100],
-            ['name' => 'Tanah', 'image' => 'tanah', 'total' => 100],
-        ];
+        $filterPencarian = array_filter($request->validate(Properti::ATURAN_PENCARIAN));
+        $daftarKategori = Kategori::ambilDenganJumlahProperti();
 
-        $all = collect([
-            ['title' => 'Rumah Asri Dua Lantai', 'category' => 'Rumah', 'city' => 'Kota Kediri', 'district' => 'Mojoroto', 'area' => 700, 'price' => 'Rp 450 Juta', 'agent' => 'Pak Dodi', 'photos' => ['rumah', 'interior', 'tanah', 'ruko']],
-            ['title' => 'Apartemen Dekat Kampus', 'category' => 'Apartemen', 'city' => 'Kota Malang', 'district' => 'Lowokwaru', 'area' => 45, 'price' => 'Rp 380 Juta', 'agent' => 'Bu Sari', 'photos' => ['apartemen', 'interior', 'rumah']],
-            ['title' => 'Ruko Strategis Pusat Kota', 'category' => 'Ruko', 'city' => 'Kota Surabaya', 'district' => 'Wonokromo', 'area' => 120, 'price' => 'Rp 950 Juta', 'agent' => 'Pak Andi', 'photos' => ['ruko', 'interior']],
+        return view('home', [
+            'daftarKategori' => $daftarKategori,
+            'daftarKota' => Kota::ambilYangMemilikiProperti(),
+            'daftarPropertiTerbaru' => $this->ambilCampuranPropertiTerbaru($daftarKategori),
+            'hasilPencarian' => $filterPencarian
+                ? Properti::ambilHasilPencarian($filterPencarian, self::JUMLAH_HASIL_PER_HALAMAN)->fragment('properti')
+                : null,
+            'idPropertiFavorit' => $request->user()?->ambilIdPropertiFavorit() ?? [],
         ]);
+    }
 
-        $properties = $all
-            ->when($request->filled('kategori'), fn ($c) => $c->where('category', $request->query('kategori')))
-            ->when($request->filled('lokasi'), fn ($c) => $c->where('city', $request->query('lokasi')))
-            ->when($request->filled('q'), fn ($c) => $c->filter(
-                fn ($p) => str_contains(strtolower($p['title']), strtolower((string) $request->query('q')))
-            ));
-
-        $cities = $all->pluck('city');
-
-        return view('home', compact('categories', 'properties', 'cities'));
+    /**
+     * Ambil properti terbaru secara bergiliran dari tiap kategori,
+     * agar satu kategori tidak memenuhi seluruh daftar.
+     */
+    private function ambilCampuranPropertiTerbaru(Collection $daftarKategori): Collection
+    {
+        return $daftarKategori
+            ->flatMap(fn (Kategori $kategori) => Properti::tampil()
+                ->where('kategori_id', $kategori->id)
+                ->with(Properti::RELASI_KARTU)
+                ->latest()
+                ->latest('id')
+                ->take(self::JUMLAH_PROPERTI_TERBARU)
+                ->get()
+                ->map(fn (Properti $properti, int $giliran) => compact('giliran', 'properti')))
+            ->sortBy([
+                ['giliran', 'asc'],
+                fn (array $a, array $b) => $b['properti']->created_at <=> $a['properti']->created_at,
+            ])
+            ->take(self::JUMLAH_PROPERTI_TERBARU)
+            ->pluck('properti');
     }
 }

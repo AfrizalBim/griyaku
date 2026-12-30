@@ -38,4 +38,9 @@ class User extends Authenticatable
     {
         return $this->role === 'admin';
     }
+
+    public function ambilIdPropertiFavorit(): array
+    {
+        return $this->favorit()->pluck('properti.id')->all();
+    }
 }
