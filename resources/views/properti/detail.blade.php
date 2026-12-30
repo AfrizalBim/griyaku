@@ -6,22 +6,31 @@
     $fotoUtama = $properti->foto->first();
     $daftarFotoSamping = $properti->foto->slice(1, 3)->values();
     $jumlahFotoTersembunyi = max($properti->foto->count() - 4, 0);
+    // Semua foto untuk pop up, termasuk yang tersembunyi di balik "+n"
+    $daftarUrlFoto = $properti->foto->isEmpty()
+        ? [$properti->kategori->gambar_url]
+        : $properti->foto->map->url->all();
     $urlKembali = url()->previous() === url()->current() ? route('properti.index') : url()->previous();
 @endphp
 
 <article class="wrap detail">
     <a href="{{ $urlKembali }}" class="back back-detail" aria-label="Kembali"><x-icon.arrow-left /></a>
 
-    <div @class(['gallery', 'gallery-single' => $daftarFotoSamping->isEmpty()])>
-        <img class="gallery-main" src="{{ $fotoUtama?->url ?? $properti->kategori->gambar_url }}" alt="{{ $properti->judul }}">
+    <div @class(['gallery', 'gallery-single' => $daftarFotoSamping->isEmpty()])
+         data-daftar-foto="{{ json_encode($daftarUrlFoto) }}" data-judul-foto="{{ $properti->judul }}">
+        <button type="button" class="photo-button gallery-main" data-indeks-foto="0" aria-label="Perbesar foto utama">
+            <img src="{{ $fotoUtama?->url ?? $properti->kategori->gambar_url }}" alt="{{ $properti->judul }}">
+        </button>
         @if ($daftarFotoSamping->isNotEmpty())
             <div class="gallery-side">
                 @foreach ($daftarFotoSamping as $foto)
                     <div class="thumb">
-                        <img src="{{ $foto->url }}" alt="Foto {{ $loop->iteration + 1 }}">
-                        @if ($loop->last && $jumlahFotoTersembunyi > 0)
-                            <span class="thumb-more">+{{ $jumlahFotoTersembunyi }}</span>
-                        @endif
+                        <button type="button" class="photo-button" data-indeks-foto="{{ $loop->iteration }}" aria-label="Perbesar foto {{ $loop->iteration + 1 }}">
+                            <img src="{{ $foto->url }}" alt="Foto {{ $loop->iteration + 1 }}">
+                            @if ($loop->last && $jumlahFotoTersembunyi > 0)
+                                <span class="thumb-more">+{{ $jumlahFotoTersembunyi }}</span>
+                            @endif
+                        </button>
                     </div>
                 @endforeach
             </div>

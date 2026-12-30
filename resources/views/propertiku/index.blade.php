@@ -48,9 +48,6 @@
                 <span class="status status-{{ $status }}">{{ ucfirst($status) }}</span>
                 <h2>{{ $properti->judul }}</h2>
                 <p class="detail-price">{{ $properti->harga_singkat }}</p>
-                @if ($status === 'ditolak' && $properti->alasan_penolakan)
-                    <p>Alasan: {{ $properti->alasan_penolakan }}</p>
-                @endif
             </div>
 
             <div class="owner-actions">

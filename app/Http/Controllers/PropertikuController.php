@@ -73,7 +73,6 @@ class PropertikuController extends Controller
             $properti->fill($dataProperti);
             // Iklan yang diubah diperiksa ulang oleh admin
             $properti->status_verifikasi = 'menunggu';
-            $properti->alasan_penolakan = null;
             $properti->save();
 
             PropertiFoto::whereKey($daftarFotoDihapus->modelKeys())->delete();
