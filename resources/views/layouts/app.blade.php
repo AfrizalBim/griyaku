@@ -15,8 +15,8 @@
         <nav>
             <a href="{{ route('home') }}" @class(['active' => request()->routeIs('home')])>Home</a>
             <a href="{{ route('properti.index') }}" @class(['active' => request()->routeIs('properti.*')])>Property</a>
-            <a href="{{ route('home') }}#kategori">Galery</a>
-            <a href="#tentang">About Us</a>
+            <a href="{{ route('galery.index') }}" @class(['active' => request()->routeIs('galery.*')])>Galery</a>
+            <a href="{{ route('about') }}" @class(['active' => request()->routeIs('about')])>About Us</a>
             <span class="auth">
                 @auth
                     <span>{{ auth()->user()->nama }}</span>
