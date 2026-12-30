@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\SurveikuController;
+use App\Http\Controllers\PropertikuController;
+use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\CaptchaController;
 use App\Http\Controllers\FavoritController;
@@ -51,4 +54,32 @@ Route::middleware('auth')->group(function () {
     Route::get('/properti/{properti}/survei', [JadwalSurveiController::class, 'bukaFormJadwal'])->name('properti.survei.form');
     Route::get('/properti/{properti}/tanya', [PropertiController::class, 'tanyaPenjual'])->name('properti.tanya');
     Route::post('/logout', [LoginController::class, 'prosesLogout'])->name('logout');
+});
+
+Route::get('/favorit', [FavoritController::class, 'tampilkanDaftarFavorit'])
+    ->middleware('auth')
+    ->name('favorit.index');
+
+Route::get('/profil', [ProfilController::class, 'tampilkanProfil'])
+    ->middleware('auth')
+    ->name('profil.index');
+
+Route::put('/profil', [ProfilController::class, 'perbaruiProfil'])
+    ->middleware('auth')
+    ->name('profil.perbarui');
+
+Route::middleware('auth')->controller(PropertikuController::class)->group(function () {
+    Route::get('/jual-properti', 'tampilkanFormTambah')->name('propertiku.tambah');
+    Route::get('/propertiku', 'tampilkanDaftar')->name('propertiku.index');
+    Route::post('/propertiku', 'simpanProperti')->name('propertiku.simpan');
+    Route::get('/propertiku/{properti}/edit', 'tampilkanFormEdit')->name('propertiku.edit');
+    Route::put('/propertiku/{properti}', 'perbaruiProperti')->name('propertiku.perbarui');
+    Route::patch('/propertiku/{properti}/status', 'ubahStatusJual')->name('propertiku.status');
+    Route::delete('/propertiku/{properti}', 'hapusProperti')->name('propertiku.hapus');
+});
+
+Route::middleware('auth')->controller(SurveikuController::class)->group(function () {
+    Route::get('/surveiku', 'tampilkanDaftar')->name('surveiku.index');
+    Route::patch('/surveiku/{jadwalSurvei}/verifikasi', 'verifikasiJadwal')->name('surveiku.verifikasi');
+    Route::patch('/surveiku/{jadwalSurvei}/batal', 'batalkanJadwal')->name('surveiku.batal');
 });

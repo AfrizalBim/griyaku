@@ -19,11 +19,7 @@
             <a href="{{ route('about') }}" @class(['active' => request()->routeIs('about')])>About Us</a>
             <span class="auth">
                 @auth
-                    <span>{{ auth()->user()->nama }}</span>
-                    <form method="post" action="{{ route('logout') }}">
-                        @csrf
-                        <button class="btn outline">Logout</button>
-                    </form>
+                    @include('partials.menu-user')
                 @else
                     <a href="{{ route('login') }}" class="btn outline">Login</a>
                     <a href="{{ route('register') }}" class="btn">Register</a>
@@ -53,6 +49,7 @@
     <p class="copy wrap">&copy; {{ date('Y') }} GriyaKu. Semua hak dilindungi.</p>
 </footer>
 @include('partials.modal-foto')
+@include('partials.modal-konfirmasi')
 <script src="{{ asset('js/griyaku.js') }}" defer></script>
 </body>
 </html>

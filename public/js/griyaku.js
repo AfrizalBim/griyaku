@@ -109,6 +109,197 @@
         });
     }
 
+    /* Tutup menu Akun saat klik di luar atau tekan Esc */
+    function pasangTutupMenuAkun() {
+        document.querySelectorAll('[data-tutup-saat-klik-luar]').forEach((menu) => {
+            document.addEventListener('click', (event) => {
+                if (!menu.contains(event.target)) menu.open = false;
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') menu.open = false;
+            });
+        });
+    }
+
+    /* Form jual properti: klik grid untuk memilih, mengganti, atau menghapus foto */
+    function pasangKelolaFoto() {
+        const areaFoto = document.querySelector('[data-kelola-foto]');
+        if (!areaFoto) return;
+
+        const slotUtama = [...areaFoto.querySelectorAll('.photo-slot')];
+        const barisFotoTambahan = areaFoto.querySelector('.extra-photos');
+        const inputFotoBaru = document.getElementById('input-foto');
+        const wadahPerubahan = areaFoto.querySelector('[data-perubahan-foto-lama]');
+        const pemilihFoto = areaFoto.querySelector('[data-pemilih-foto]');
+        const pesanGalat = areaFoto.querySelector('.photo-error');
+        const modalFoto = document.getElementById('modal-kelola-foto');
+        const maksimalFoto = Number(areaFoto.dataset.maksimal);
+        const daftarFoto = JSON.parse(areaFoto.dataset.fotoLama);
+        let fotoTerpilih = null;
+        let fotoYangDiganti = null;
+
+        const fotoAktif = () => daftarFoto.filter((foto) => !foto.dihapus);
+
+        function buatInputTersembunyi(tipe, nama) {
+            const input = document.createElement('input');
+            input.type = tipe;
+            input.name = nama;
+            input.hidden = true;
+            wadahPerubahan.append(input);
+            return input;
+        }
+
+        // Samakan isi input form dengan foto yang terlihat di layar
+        function sinkronkanForm() {
+            const berkasBaru = new DataTransfer();
+            wadahPerubahan.replaceChildren();
+
+            daftarFoto.forEach((foto) => {
+                if (!foto.id) {
+                    berkasBaru.items.add(foto.berkas);
+                } else if (foto.dihapus) {
+                    buatInputTersembunyi('hidden', 'hapus_foto[]').value = foto.id;
+                } else if (foto.berkas) {
+                    const berkasPengganti = new DataTransfer();
+                    berkasPengganti.items.add(foto.berkas);
+                    buatInputTersembunyi('file', `ganti_foto[${foto.id}]`).files = berkasPengganti.files;
+                }
+            });
+            inputFotoBaru.files = berkasBaru.files;
+        }
+
+        function bukaPemilih(fotoLamaDiganti = null) {
+            fotoYangDiganti = fotoLamaDiganti;
+            pemilihFoto.multiple = !fotoLamaDiganti;
+            pemilihFoto.value = '';
+            pemilihFoto.click();
+        }
+
+        function klikFoto(foto) {
+            if (!foto) return bukaPemilih();
+
+            fotoTerpilih = foto;
+            modalFoto.querySelector('img').src = foto.url;
+            modalFoto.showModal();
+        }
+
+        function gambarUlang() {
+            const daftarAktif = fotoAktif();
+
+            slotUtama.forEach((slot, indeks) => {
+                const gambar = slot.querySelector('img');
+                gambar.hidden = !daftarAktif[indeks];
+                if (daftarAktif[indeks]) gambar.src = daftarAktif[indeks].url;
+                slot.onclick = () => klikFoto(daftarAktif[indeks]);
+            });
+
+            // Foto ke-5 dan seterusnya, ditambah tombol tambah
+            const kotakTambahan = daftarAktif.slice(4).map((foto) => {
+                const kotak = document.createElement('button');
+                const gambar = document.createElement('img');
+                kotak.type = 'button';
+                gambar.src = foto.url;
+                gambar.alt = 'Foto tambahan';
+                kotak.append(gambar);
+                kotak.onclick = () => klikFoto(foto);
+                return kotak;
+            });
+
+            if (daftarAktif.length >= 4 && daftarAktif.length < maksimalFoto) {
+                const tombolTambah = document.createElement('button');
+                tombolTambah.type = 'button';
+                tombolTambah.textContent = '+ Tambah';
+                tombolTambah.onclick = () => bukaPemilih();
+                kotakTambahan.push(tombolTambah);
+            }
+            barisFotoTambahan.replaceChildren(...kotakTambahan);
+        }
+
+        function perbarui() {
+            sinkronkanForm();
+            gambarUlang();
+        }
+
+        pemilihFoto.addEventListener('change', () => {
+            const pilihan = [...pemilihFoto.files];
+            const berkasValid = pilihan.filter(
+                (berkas) => ['image/jpeg', 'image/png', 'image/webp'].includes(berkas.type) && berkas.size <= 2 * 1024 * 1024
+            );
+            const sisaTempat = fotoYangDiganti ? 1 : maksimalFoto - fotoAktif().length;
+            const berkasDipakai = berkasValid.slice(0, sisaTempat);
+
+            pesanGalat.textContent =
+                berkasDipakai.length < pilihan.length
+                    ? `Sebagian foto dilewati: harus JPG, PNG, atau WEBP, maksimal 2 MB dan ${maksimalFoto} foto.`
+                    : '';
+
+            berkasDipakai.forEach((berkas) => {
+                const dataBerkas = { berkas, url: URL.createObjectURL(berkas) };
+                // Ganti tetap di posisi yang sama, tambah masuk ke urutan akhir
+                if (fotoYangDiganti) Object.assign(fotoYangDiganti, dataBerkas);
+                else daftarFoto.push(dataBerkas);
+            });
+            perbarui();
+        });
+
+        modalFoto.querySelector('[data-aksi-foto="ganti"]').addEventListener('click', () => {
+            modalFoto.close();
+            bukaPemilih(fotoTerpilih);
+        });
+
+        modalFoto.querySelector('[data-aksi-foto="hapus"]').addEventListener('click', () => {
+            if (fotoTerpilih.id) fotoTerpilih.dihapus = true;
+            else daftarFoto.splice(daftarFoto.indexOf(fotoTerpilih), 1);
+
+            modalFoto.close();
+            perbarui();
+        });
+
+        perbarui();
+    }
+
+    /* Label luas mengikuti kategori yang dipilih */
+    function pasangLabelLuas() {
+        const pilihanKategori = document.querySelector('[data-pilih-kategori]');
+        const labelLuas = document.querySelector('[data-label-luas]');
+        if (!pilihanKategori || !labelLuas) return;
+
+        const perbaruiLabel = () => {
+            const namaKategori = pilihanKategori.selectedOptions[0]?.dataset.nama;
+            labelLuas.textContent = namaKategori === 'Tanah' ? 'Luas Tanah' : 'Luas Bangunan';
+        };
+
+        pilihanKategori.addEventListener('change', perbaruiLabel);
+        perbaruiLabel();
+    }
+
+    /* Pop up konfirmasi sebelum form dikirim */
+    function pasangKonfirmasi() {
+        const modalKonfirmasi = document.getElementById('modal-konfirmasi');
+        if (!modalKonfirmasi) return;
+
+        const pesanKonfirmasi = document.getElementById('pesan-konfirmasi');
+        let formMenunggu = null;
+
+        document.querySelectorAll('form[data-konfirmasi]').forEach((form) => {
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                formMenunggu = form;
+                pesanKonfirmasi.textContent = form.dataset.konfirmasi;
+                modalKonfirmasi.showModal();
+            });
+        });
+
+        modalKonfirmasi.querySelector('[data-setujui]').addEventListener('click', (event) => {
+            event.currentTarget.disabled = true; // cegah klik ganda
+            formMenunggu?.submit();
+        });
+    }
+
+    pasangKelolaFoto();
+    pasangLabelLuas();
+    pasangKonfirmasi();
+    pasangTutupMenuAkun();
     pasangPopupFoto();
     pasangGantiCaptcha();
     pasangLihatPassword();
