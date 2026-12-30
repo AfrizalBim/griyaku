@@ -620,6 +620,33 @@ h2 {
     border-radius: 10px;
     background: var(--soft);
 }
+.password-field {
+    position: relative;
+    display: grid;
+}
+.password-field input {
+    padding-right: 60px;
+}
+.password-toggle {
+    position: absolute;
+    top: 0;
+    bottom: 18px; /* sama dengan jarak bawah input */
+    right: 8px;
+    width: 44px;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: 0;
+    color: var(--slate);
+    cursor: pointer;
+}
+.password-toggle .icon-hide,
+.password-toggle[aria-pressed='true'] .icon-show {
+    display: none;
+}
+.password-toggle[aria-pressed='true'] .icon-hide {
+    display: block;
+}
 .auth-form .btn {
     align-self: center;
     width: min(270px, 100%);

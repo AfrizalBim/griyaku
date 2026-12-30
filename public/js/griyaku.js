@@ -35,6 +35,21 @@
         document.querySelector('dialog[data-buka-otomatis]')?.showModal();
     }
 
+    /* Tombol mata: tampilkan atau sembunyikan password */
+    function pasangLihatPassword() {
+        document.querySelectorAll('[data-lihat-password]').forEach((tombol) => {
+            tombol.addEventListener('click', () => {
+                const inputPassword = document.getElementById(tombol.dataset.lihatPassword);
+                const akanTampil = inputPassword.type === 'password';
+
+                inputPassword.type = akanTampil ? 'text' : 'password';
+                tombol.setAttribute('aria-pressed', String(akanTampil));
+                tombol.setAttribute('aria-label', akanTampil ? 'Sembunyikan password' : 'Tampilkan password');
+            });
+        });
+    }
+
+    pasangLihatPassword();
     pasangModal();
     pasangTombolMenu();
     pasangKirimOtomatis();

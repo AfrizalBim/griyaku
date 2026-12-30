@@ -11,7 +11,13 @@
             <input type="email" name="email" id="email" value="{{ old('email') }}" placeholder="Masukkan Email" required autofocus autocomplete="email">
 
             <label for="password">Password</label>
-            <input type="password" name="password" id="password" placeholder="Masukkan Password" required autocomplete="current-password">
+            <div class="password-field">
+                <input type="password" name="password" id="password" placeholder="Masukkan Password" required autocomplete="current-password">
+                <button type="button" class="password-toggle" data-lihat-password="password" aria-label="Tampilkan password" aria-pressed="false">
+                    <x-icon.eye class="icon-show" />
+                    <x-icon.eye-off class="icon-hide" />
+                </button>
+            </div>
 
             @error('email')
                 <p class="form-error" role="alert">{{ $message }}</p>
