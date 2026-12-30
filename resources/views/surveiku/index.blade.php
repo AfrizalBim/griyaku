@@ -70,7 +70,7 @@
                 @if ($tabAktif === 'masuk')
                     @php
                         $daftarAksi = match (true) {
-                            $jadwal->status === 'menunggu' && $jadwal->waktu_survei->isFuture() => ['disetujui' => ['Setujui', ''], 'ditolak' => ['Tolak', 'btn-danger']],
+                            $jadwal->status === 'menunggu' && $jadwal->waktu_survei->isFuture() && $properti->sedangTampil() => ['disetujui' => ['Setujui', ''], 'ditolak' => ['Tolak', 'btn-danger']],
                             $jadwal->status === 'menunggu' => ['ditolak' => ['Tolak', 'btn-danger']],
                             $jadwal->status === 'disetujui' && $jadwal->waktu_survei->isPast() => ['selesai' => ['Tandai Selesai', 'btn-secondary']],
                             default => [],

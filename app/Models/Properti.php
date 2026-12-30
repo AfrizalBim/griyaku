@@ -145,6 +145,13 @@ class Properti extends Model
         ];
     }
 
+    public function sedangTampil(): bool
+{
+    return ! $this->trashed()
+        && $this->status_verifikasi === 'aktif'
+        && $this->status_jual === 'tersedia';
+}
+
     // Tautan WhatsApp ke penjual dengan pesan awal
     public function ambilTautanTanyaPenjual(): string
     {

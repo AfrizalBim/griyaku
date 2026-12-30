@@ -273,6 +273,22 @@
         perbaruiLabel();
     }
 
+    /* Isian lokasi manual muncul saat memilih "Lainnya" */
+    function pasangLokasiBaru() {
+        const pilihanLokasi = document.querySelector('[data-pilih-lokasi]');
+        const isianBaru = document.querySelector('[data-lokasi-baru]');
+        if (!pilihanLokasi || !isianBaru) return;
+
+        const perbaruiIsian = () => {
+            const manual = pilihanLokasi.value === 'lainnya';
+            isianBaru.hidden = !manual;
+            isianBaru.disabled = !manual;
+        };
+
+        pilihanLokasi.addEventListener('change', perbaruiIsian);
+        perbaruiIsian();
+    }
+
     /* Pop up konfirmasi sebelum form dikirim */
     function pasangKonfirmasi() {
         const modalKonfirmasi = document.getElementById('modal-konfirmasi');
@@ -297,6 +313,7 @@
     }
 
     pasangKelolaFoto();
+    pasangLokasiBaru();
     pasangLabelLuas();
     pasangKonfirmasi();
     pasangTutupMenuAkun();

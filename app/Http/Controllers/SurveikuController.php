@@ -46,7 +46,7 @@ class SurveikuController extends Controller
 
         $statusBaru = $request->validate(['status' => ['required', 'in:disetujui,ditolak,selesai']])['status'];
         $perubahanDiizinkan = match ($statusBaru) {
-            'disetujui' => $jadwalSurvei->status === 'menunggu' && $jadwalSurvei->waktu_survei->isFuture(),
+            'disetujui' => $jadwalSurvei->status === 'menunggu' && $jadwalSurvei->waktu_survei->isFuture() && $jadwalSurvei->properti->sedangTampil(),
             'ditolak' => $jadwalSurvei->status === 'menunggu',
             'selesai' => $jadwalSurvei->status === 'disetujui' && $jadwalSurvei->waktu_survei->isPast(),
         };

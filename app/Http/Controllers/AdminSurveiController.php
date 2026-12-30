@@ -63,7 +63,7 @@ class AdminSurveiController extends Controller
         // Aturan perubahan sama dengan halaman SurveiKu
         $perubahanDiizinkan = match ($statusBaru) {
             // Jadwal untuk properti yang sudah dihapus tidak bisa disetujui
-            'disetujui' => $jadwalSurvei->status === 'menunggu' && $jadwalSurvei->waktu_survei->isFuture() && $jadwalSurvei->properti !== null,
+            'disetujui' => $jadwalSurvei->status === 'menunggu' && $jadwalSurvei->waktu_survei->isFuture() && (bool) $jadwalSurvei->properti?->sedangTampil(),
             'ditolak' => $jadwalSurvei->status === 'menunggu',
             'selesai' => $jadwalSurvei->status === 'disetujui' && $jadwalSurvei->waktu_survei->isPast(),
             'batal' => in_array($jadwalSurvei->status, ['menunggu', 'disetujui']),

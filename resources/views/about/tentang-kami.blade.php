@@ -9,9 +9,9 @@
         ['ikon' => 'heart', 'judul' => 'Simpan Favorit', 'isi' => 'Tandai properti yang Anda suka.'],
     ];
     $daftarKontak = [
-        ['ikon' => 'map-pin', 'label' => 'Alamat', 'nilai' => 'Jl. Contoh No. 10, Jawa Timur', 'tautan' => null],
-        ['ikon' => 'mail', 'label' => 'Email', 'nilai' => 'halo@griyaku.test', 'tautan' => 'mailto:halo@griyaku.test'],
-        ['ikon' => 'phone', 'label' => 'Telepon', 'nilai' => '0812-0000-0000', 'tautan' => 'tel:081200000000'],
+        ['ikon' => 'map-pin', 'label' => 'Alamat', 'nilai' => 'Mrican, Kota Kediri, Jawa Timur', 'tautan' => null],
+        ['ikon' => 'mail', 'label' => 'Email', 'nilai' => 'griyaku67@gmail.com', 'tautan' => 'mailto:griyaku@gmail.com'],
+        ['ikon' => 'phone', 'label' => 'Telepon', 'nilai' => '0812-3153-7241', 'tautan' => 'tel:081231537241'],
     ];
     $daftarLangkah = [
         'Cari properti yang sesuai kebutuhan.',

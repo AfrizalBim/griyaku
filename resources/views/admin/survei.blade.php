@@ -41,7 +41,7 @@
                         @php
                             $properti = $jadwal->properti;
                             $daftarAksi = match (true) {
-                                $jadwal->status === 'menunggu' && $jadwal->waktu_survei->isFuture() && ! $properti->trashed()
+                                $jadwal->status === 'menunggu' && $jadwal->waktu_survei->isFuture() && ! $properti->sedangTampil()
                                     => ['disetujui' => ['Setujui', ''], 'ditolak' => ['Tolak', 'btn-danger'], 'batal' => ['Batalkan', 'btn-danger']],
                                 $jadwal->status === 'menunggu' => ['ditolak' => ['Tolak', 'btn-danger'], 'batal' => ['Batalkan', 'btn-danger']],
                                 $jadwal->status === 'disetujui' && $jadwal->waktu_survei->isPast()
