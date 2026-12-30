@@ -30,4 +30,15 @@ class Kategori extends Model
             'properti as jumlah_properti' => fn ($query) => $query->tampil(),
         ])->orderBy('id')->get();
     }
+
+    public function ambilPropertiTerbaru(int $jumlah)
+    {
+        return $this->properti()
+            ->tampil()
+            ->with(Properti::RELASI_KARTU)
+            ->latest()
+            ->latest('id')
+            ->take($jumlah)
+            ->get();
+    }
 }

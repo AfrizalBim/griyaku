@@ -1,13 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<section class="hero">
-    <div class="wrap">
-        <h1>Temukan Rumah Idaman Kalian</h1>
-        <p>Rumah, apartemen, ruko, dan tanah pilihan dalam satu tempat.</p>
-        @include('partials.search-form', ['tujuanPencarian' => route('home') . '#properti'])
-    </div>
-</section>
+@include('partials.hero', ['tujuanPencarian' => route('home') . '#properti'])
 
 <section class="wrap block" id="kategori">
     <h2>Kategori Properti</h2>

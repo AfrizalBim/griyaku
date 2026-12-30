@@ -37,13 +37,8 @@ class HomeController extends Controller
     private function ambilCampuranPropertiTerbaru(Collection $daftarKategori): Collection
     {
         return $daftarKategori
-            ->flatMap(fn (Kategori $kategori) => Properti::tampil()
-                ->where('kategori_id', $kategori->id)
-                ->with(Properti::RELASI_KARTU)
-                ->latest()
-                ->latest('id')
-                ->take(self::JUMLAH_PROPERTI_TERBARU)
-                ->get()
+            ->flatMap(fn (Kategori $kategori) => $kategori
+                ->ambilPropertiTerbaru(self::JUMLAH_PROPERTI_TERBARU)
                 ->map(fn (Properti $properti, int $giliran) => compact('giliran', 'properti')))
             ->sortBy([
                 ['giliran', 'asc'],
