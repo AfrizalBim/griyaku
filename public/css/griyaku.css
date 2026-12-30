@@ -1890,3 +1890,42 @@ main:has(.admin-layout) + footer {
         padding: 20px 15px;
     }
 }
+
+/* ===== Admin: data pengguna ===== */
+.modal-form select {
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--white);
+}
+.admin-content .section-head h1 {
+    margin-bottom: 0;
+}
+.admin-button {
+    border: 0;
+    padding: 8px 16px;
+    font: 600 0.85rem Poppins, sans-serif;
+    cursor: pointer;
+}
+.admin-search {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0 16px;
+}
+.admin-search input {
+    flex: 1;
+    max-width: 360px;
+    min-width: 0;
+    font: inherit;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+.admin-actions {
+    display: flex;
+    gap: 8px;
+}
+.admin-actions .btn-danger {
+    background: #b42335;
+}
