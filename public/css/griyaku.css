@@ -1790,3 +1790,103 @@ footer h3 {
     background: var(--ink);
     color: var(--white);
 }
+
+/* ===== Dashboard admin ===== */
+.admin-layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    min-height: calc(100vh - 76px);
+}
+.admin-sidebar {
+    padding: 16px 12px;
+    background: var(--soft);
+}
+.admin-sidebar h2 {
+    max-width: 160px;
+    font-size: 1.5rem;
+    line-height: 1.5;
+}
+.admin-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.admin-sidebar a {
+    padding: 8px 10px;
+    margin-inline: -10px;
+    border-radius: 8px;
+}
+.admin-sidebar a:hover,
+.admin-sidebar a.active {
+    background: var(--white);
+    color: var(--green);
+}
+.admin-content {
+    padding: 28px 32px;
+}
+.admin-content h1 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+.admin-content h2 {
+    font-size: 1.1rem;
+    margin: 32px 0 12px;
+}
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+}
+.admin-stats div,
+.admin-table {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+.admin-stats div {
+    padding: 14px 18px;
+}
+.admin-stats strong {
+    display: block;
+    font-size: 1.8rem;
+    color: var(--green);
+}
+.admin-table {
+    overflow-x: auto;
+}
+.admin-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+}
+.admin-table th,
+.admin-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+}
+.admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+/* Footer menempel langsung dengan sidebar */
+main:has(.admin-layout) + footer {
+    margin-top: 0;
+}
+@media (max-width: 920px) {
+    .admin-layout {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+    .admin-sidebar h2 {
+        max-width: none;
+        margin-bottom: 8px;
+    }
+    .admin-sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px 24px;
+    }
+    .admin-content {
+        padding: 20px 15px;
+    }
+}

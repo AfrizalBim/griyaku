@@ -4,6 +4,7 @@ use App\Http\Controllers\SurveikuController;
 use App\Http\Controllers\PropertikuController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\CaptchaController;
 use App\Http\Controllers\FavoritController;
 use App\Http\Controllers\GaleryController;
@@ -83,3 +84,7 @@ Route::middleware('auth')->controller(SurveikuController::class)->group(function
     Route::patch('/surveiku/{jadwalSurvei}/verifikasi', 'verifikasiJadwal')->name('surveiku.verifikasi');
     Route::patch('/surveiku/{jadwalSurvei}/batal', 'batalkanJadwal')->name('surveiku.batal');
 });
+
+Route::get('/admin', [AdminDashboardController::class, 'index'])
+    ->middleware(['auth', 'admin'])
+    ->name('admin.dashboard');
