@@ -43,7 +43,6 @@
                 <a href="{{ route('properti.index', ['kategori' => $kategori->id]) }}">{{ $kategori->nama }}</a>
             @endforeach
         </div>
-        <div><h3>Bantuan</h3><a href="#">Cara membeli</a><a href="#">Pasang iklan</a><a href="#">Kebijakan privasi</a></div>
         <div><h3>Hubungi kami</h3><p>Jl. Contoh No. 10, Jawa Timur<br>halo@griyaku.test<br>0812-0000-0000</p></div>
     </div>
     <p class="copy wrap">&copy; {{ date('Y') }} GriyaKu. Semua hak dilindungi.</p>

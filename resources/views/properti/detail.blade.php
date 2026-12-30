@@ -63,7 +63,11 @@
             </div>
 
             <div class="seller-actions">
-                <a href="{{ route('properti.tanya', $properti) }}" class="btn" @auth target="_blank" rel="noopener" @endauth><x-icon.whatsapp /> Tanya Detail</a>
+                @auth
+                    <button type="button" class="btn" data-buka-modal="modal-wa"><x-icon.whatsapp /> Tanya Detail</button>
+                @else
+                    <a href="{{ route('properti.tanya', $properti) }}" class="btn"><x-icon.whatsapp /> Tanya Detail</a>
+                @endauth
                 @if ($jadwalSurveiAktif)
                     <button type="button" class="btn" disabled>
                         {{ $jadwalSurveiAktif->status === 'menunggu' ? 'Menunggu Persetujuan' : 'Survei Disetujui' }}
@@ -78,6 +82,10 @@
         </aside>
     </div>
 </article>
+
+@auth
+    @include('partials.modal-wa')
+@endauth
 
 @if (auth()->check() && ! $jadwalSurveiAktif && auth()->id() !== $properti->user_id)
     @include('partials.modal-survei')

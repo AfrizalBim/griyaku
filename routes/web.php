@@ -6,6 +6,8 @@ use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminPenggunaController;
+use App\Http\Controllers\AdminPropertiController;
+use App\Http\Controllers\AdminSurveiController;
 use App\Http\Controllers\CaptchaController;
 use App\Http\Controllers\FavoritController;
 use App\Http\Controllers\GaleryController;
@@ -95,4 +97,16 @@ Route::middleware(['auth', 'admin'])->controller(AdminPenggunaController::class)
     Route::post('/admin/pengguna', 'simpanPengguna')->name('admin.pengguna.simpan');
     Route::put('/admin/pengguna/{pengguna}', 'perbaruiPengguna')->name('admin.pengguna.perbarui');
     Route::delete('/admin/pengguna/{pengguna}', 'hapusPengguna')->name('admin.pengguna.hapus');
+});
+
+Route::middleware(['auth', 'admin'])->controller(AdminPropertiController::class)->group(function () {
+    Route::get('/admin/properti', 'index')->name('admin.properti.index');
+    Route::patch('/admin/properti/{properti}/verifikasi', 'verifikasiProperti')->name('admin.properti.verifikasi');
+    Route::delete('/admin/properti/{properti}', 'hapusProperti')->name('admin.properti.hapus');
+});
+
+Route::middleware(['auth', 'admin'])->controller(AdminSurveiController::class)->group(function () {
+    Route::get('/admin/survei', 'index')->name('admin.survei.index');
+    Route::patch('/admin/survei/{jadwalSurvei}/status', 'ubahStatusJadwal')->name('admin.survei.status');
+    Route::delete('/admin/survei/{jadwalSurvei}', 'hapusJadwal')->name('admin.survei.hapus');
 });

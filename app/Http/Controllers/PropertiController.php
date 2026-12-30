@@ -59,7 +59,8 @@ class PropertiController extends Controller
     {
         abort_unless(Properti::tampil()->whereKey($properti->id)->exists(), 404);
 
-        return redirect()->away($properti->ambilTautanTanyaPenjual());
+        // Kembali ke halaman detail, konfirmasi ditampilkan sebelum membuka WhatsApp
+        return redirect()->route('properti.detail', $properti)->with('bukaModalWa', true);
     }
 
     private function ambilBarisPerKategori(Collection $daftarKategori): Collection

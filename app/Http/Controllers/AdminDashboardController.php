@@ -26,7 +26,7 @@ class AdminDashboardController extends Controller
             ],
             // Yang paling lama menunggu tampil paling atas
             'daftarPropertiMenunggu' => $queryMenunggu
-                ->with(['user', 'kategori'])
+                ->with(Properti::RELASI_KARTU)
                 ->oldest()
                 ->take(self::JUMLAH_DATA_DITAMPILKAN)
                 ->get(),
