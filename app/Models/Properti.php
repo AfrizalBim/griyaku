@@ -120,15 +120,20 @@ class Properti extends Model
         });
     }
 
+    // Kategori Tanah memakai luas tanah, lainnya luas bangunan
+    public function ambilLuasUtama(): array
+    {
+        return $this->kategori->nama === 'Tanah'
+            ? ['label' => 'Luas Tanah', 'nilai' => $this->luas_tanah]
+            : ['label' => 'Luas Bangunan', 'nilai' => $this->luas_bangunan];
+    }
+
     // Daftar spesifikasi halaman detail, nilai "-" jika belum diisi
     public function ambilSpesifikasi(): array
     {
         $denganSatuan = fn ($nilai, string $satuan) => $nilai === null ? '-' : "{$nilai} {$satuan}";
 
-        // Kategori Tanah memakai luas tanah, lainnya luas bangunan
-        [$labelLuas, $luas] = $this->kategori->nama === 'Tanah'
-            ? ['Luas Tanah', $this->luas_tanah]
-            : ['Luas Bangunan', $this->luas_bangunan];
+        ['label' => $labelLuas, 'nilai' => $luas] = $this->ambilLuasUtama();
 
         return [
             ['ikon' => 'ruler', 'label' => $labelLuas, 'nilai' => $denganSatuan($luas, 'm²')],

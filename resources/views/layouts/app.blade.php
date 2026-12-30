@@ -52,6 +52,7 @@
     </div>
     <p class="copy wrap">&copy; {{ date('Y') }} GriyaKu. Semua hak dilindungi.</p>
 </footer>
+@include('partials.modal-foto')
 <script src="{{ asset('js/griyaku.js') }}" defer></script>
 </body>
 </html>

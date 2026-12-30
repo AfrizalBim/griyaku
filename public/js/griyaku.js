@@ -62,6 +62,54 @@
         });
     }
 
+    /* Pop up foto: klik gambar kartu untuk memperbesar */
+    function pasangPopupFoto() {
+        const modalFoto = document.getElementById('modal-foto');
+        if (!modalFoto) return;
+
+        const gambarBesar = modalFoto.querySelector('.lightbox-image');
+        const penghitungFoto = modalFoto.querySelector('.lightbox-counter');
+        const tombolGeser = modalFoto.querySelectorAll('[data-geser-foto]');
+        let daftarUrlFoto = [];
+        let judulFoto = '';
+        let indeksAktif = 0;
+
+        function tampilkanFoto(indeks) {
+            // Setelah foto terakhir kembali ke foto pertama, dan sebaliknya
+            indeksAktif = (indeks + daftarUrlFoto.length) % daftarUrlFoto.length;
+            gambarBesar.src = daftarUrlFoto[indeksAktif];
+            gambarBesar.alt = `${judulFoto} - foto ${indeksAktif + 1}`;
+            penghitungFoto.textContent = `${indeksAktif + 1} / ${daftarUrlFoto.length}`;
+        }
+
+        document.querySelectorAll('[data-indeks-foto]').forEach((tombolFoto) => {
+            tombolFoto.addEventListener('click', () => {
+                const kumpulanFoto = tombolFoto.closest('[data-daftar-foto]');
+
+                daftarUrlFoto = JSON.parse(kumpulanFoto.dataset.daftarFoto);
+                judulFoto = kumpulanFoto.dataset.judulFoto;
+                tombolGeser.forEach((tombol) => (tombol.hidden = daftarUrlFoto.length < 2));
+                tampilkanFoto(Number(tombolFoto.dataset.indeksFoto));
+                modalFoto.showModal();
+            });
+        });
+
+        tombolGeser.forEach((tombol) => {
+            tombol.addEventListener('click', () => tampilkanFoto(indeksAktif + Number(tombol.dataset.geserFoto)));
+        });
+
+        modalFoto.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') tampilkanFoto(indeksAktif - 1);
+            if (event.key === 'ArrowRight') tampilkanFoto(indeksAktif + 1);
+        });
+
+        // Klik area gelap di luar gambar untuk menutup
+        modalFoto.addEventListener('click', (event) => {
+            if (event.target === modalFoto) modalFoto.close();
+        });
+    }
+
+    pasangPopupFoto();
     pasangGantiCaptcha();
     pasangLihatPassword();
     pasangModal();
