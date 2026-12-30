@@ -1,4 +1,7 @@
 <form action="{{ $tujuanPencarian }}" method="get" class="search">
+    @if (($urutanAktif ?? 'terbaru') !== 'terbaru')
+        <input type="hidden" name="urutkan" value="{{ $urutanAktif }}">
+    @endif
     <select name="kategori" aria-label="Kategori">
         <option value="">Semua kategori</option>
         @foreach ($daftarKategori as $kategori)

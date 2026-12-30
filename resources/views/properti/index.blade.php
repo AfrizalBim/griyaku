@@ -1,18 +1,37 @@
 @extends('layouts.app')
 
 @section('content')
-@include('partials.hero', ['tujuanPencarian' => route('properti.index')])
+@include('partials.hero', [
+    'tujuanPencarian' => route('properti.index'),
+    'gambarHero' => $kategoriTerpilih?->gambar_url,
+    'urlKembali' => $daftarProperti ? route('properti.index') : null,
+])
 
 @if ($daftarProperti)
-    <section class="wrap">
-        <div class="list">
+    <section class="wrap category-row">
+        <div class="section-head">
+            <h2>{{ $kategoriTerpilih?->nama ?? 'Hasil Pencarian' }}</h2>
+            <form action="{{ route('properti.index') }}" method="get" class="sort">
+                @foreach (request()->only('kategori', 'kota', 'kata_kunci') as $namaFilter => $nilaiFilter)
+                    <input type="hidden" name="{{ $namaFilter }}" value="{{ $nilaiFilter }}">
+                @endforeach
+                <label for="urutkan">Urutkan :</label>
+                <select name="urutkan" id="urutkan" data-kirim-otomatis>
+                    @foreach (\App\Models\Properti::PILIHAN_URUTAN as $kunci => [$label])
+                        <option value="{{ $kunci }}" @selected($urutanAktif === $kunci)>{{ $label }}</option>
+                    @endforeach
+                </select>
+                <noscript><button>Terapkan</button></noscript>
+            </form>
+        </div>
+        <div class="list list-selengkapnya">
             @forelse ($daftarProperti as $properti)
                 @include('partials.property-card')
             @empty
                 <p>Properti tidak ditemukan. <a href="{{ route('properti.index') }}">Tampilkan semua</a></p>
             @endforelse
         </div>
-        @include('partials.pagination', ['daftarHalaman' => $daftarProperti])
+        {{ $daftarProperti->onEachSide(1)->links('partials.pagination-angka') }}
     </section>
 @else
     @forelse ($daftarBarisKategori as $baris)

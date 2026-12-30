@@ -14,5 +14,13 @@
         });
     }
 
+    /* Kirim form saat pilihan berubah (dropdown urutan) */
+    function pasangKirimOtomatis() {
+        document.querySelectorAll('[data-kirim-otomatis]').forEach((pilihan) => {
+            pilihan.addEventListener('change', () => pilihan.form.submit());
+        });
+    }
+
     pasangTombolMenu();
+    pasangKirimOtomatis();
 })();

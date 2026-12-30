@@ -69,13 +69,23 @@ class Properti extends Model
         'kata_kunci' => ['nullable', 'string', 'max:100'],
     ];
 
-    public static function ambilHasilPencarian(array $filterPencarian, int $jumlahPerHalaman)
+    // kunci URL => [label, kolom, arah]
+    public const PILIHAN_URUTAN = [
+        'terbaru' => ['Terbaru', 'created_at', 'desc'],
+        'terlama' => ['Terlama', 'created_at', 'asc'],
+        'harga_termurah' => ['Harga Termurah', 'harga', 'asc'],
+        'harga_termahal' => ['Harga Termahal', 'harga', 'desc'],
+    ];
+
+    public static function ambilHasilPencarian(array $filterPencarian, int $jumlahPerHalaman, string $urutan = 'terbaru')
     {
+        [, $kolomUrutan, $arahUrutan] = self::PILIHAN_URUTAN[$urutan];
+
         return static::tampil()
             ->sesuaiPencarian($filterPencarian)
             ->with(self::RELASI_KARTU)
-            ->latest()
-            ->latest('id')
+            ->orderBy($kolomUrutan, $arahUrutan)
+            ->orderBy('id', $arahUrutan)
             ->paginate($jumlahPerHalaman)
             ->withQueryString();
     }
