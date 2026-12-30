@@ -21,6 +21,21 @@
         });
     }
 
+    /* Modal pop up */
+    function pasangModal() {
+        document.querySelectorAll('[data-buka-modal]').forEach((tombol) => {
+            tombol.addEventListener('click', () => document.getElementById(tombol.dataset.bukaModal)?.showModal());
+        });
+
+        document.querySelectorAll('[data-tutup-modal]').forEach((tombol) => {
+            tombol.addEventListener('click', () => tombol.closest('dialog').close());
+        });
+
+        // Buka lagi jika ada pesan validasi
+        document.querySelector('dialog[data-buka-otomatis]')?.showModal();
+    }
+
+    pasangModal();
     pasangTombolMenu();
     pasangKirimOtomatis();
 })();

@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\JadwalSurvei;
 use App\Models\Kategori;
 use App\Models\Kota;
 use App\Models\Properti;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
@@ -37,6 +39,27 @@ class PropertiController extends Controller
                 : $this->ambilBarisPerKategori($daftarKategori),
             'idPropertiFavorit' => $request->user()?->ambilIdPropertiFavorit() ?? [],
         ]);
+    }
+
+    public function tampilkanDetail(Request $request, Properti $properti)
+    {
+        // Iklan yang belum aktif atau sudah terjual tidak boleh dibuka
+        abort_unless(Properti::tampil()->whereKey($properti->id)->exists(), 404);
+
+        return view('properti.detail', [
+            'properti' => $properti->load(Properti::RELASI_KARTU),
+            'jadwalSurveiAktif' => $request->user()
+                ? JadwalSurvei::ambilJadwalAktif($request->user()->id, $properti->id)
+                : null,
+            'daftarKategori' => Kategori::ambilDenganJumlahProperti(),
+        ]);
+    }
+
+    public function tanyaPenjual(Properti $properti): RedirectResponse
+    {
+        abort_unless(Properti::tampil()->whereKey($properti->id)->exists(), 404);
+
+        return redirect()->away($properti->ambilTautanTanyaPenjual());
     }
 
     private function ambilBarisPerKategori(Collection $daftarKategori): Collection

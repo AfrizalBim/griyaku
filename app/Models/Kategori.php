@@ -31,6 +31,20 @@ class Kategori extends Model
         ])->orderBy('id')->get();
     }
 
+    // nama kategori => [judul hero, slogan hero]
+    private const TEKS_HERO = [
+        'Rumah' => ['Temukan Rumah Impian Keluarga', 'Hunian nyaman untuk tumbuh bersama orang tersayang.'],
+        'Apartemen' => ['Apartemen Praktis di Pusat Kota', 'Tinggal dekat dengan tempat kerja, kampus, dan hiburan.'],
+        'Ruko' => ['Ruko Strategis untuk Usaha Anda', 'Mulai dan kembangkan bisnis di lokasi yang tepat.'],
+        'Tanah' => ['Tanah Siap Bangun Pilihan', 'Wujudkan rencana bangunan atau investasi jangka panjang.'],
+    ];
+
+    public function ambilTeksHero(): array
+    {
+        return self::TEKS_HERO[$this->nama]
+            ?? ["Temukan {$this->nama} Pilihan", 'Jelajahi pilihan properti terbaru kami.'];
+    }
+
     public function ambilPropertiTerbaru(int $jumlah)
     {
         return $this->properti()

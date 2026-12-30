@@ -119,4 +119,33 @@ class Properti extends Model
             return 'Rp. ' . preg_replace('/,?0+$/', '', $angka) . $satuan;
         });
     }
+
+    // Daftar spesifikasi halaman detail, nilai "-" jika belum diisi
+    public function ambilSpesifikasi(): array
+    {
+        $denganSatuan = fn ($nilai, string $satuan) => $nilai === null ? '-' : "{$nilai} {$satuan}";
+
+        // Kategori Tanah memakai luas tanah, lainnya luas bangunan
+        [$labelLuas, $luas] = $this->kategori->nama === 'Tanah'
+            ? ['Luas Tanah', $this->luas_tanah]
+            : ['Luas Bangunan', $this->luas_bangunan];
+
+        return [
+            ['ikon' => 'ruler', 'label' => $labelLuas, 'nilai' => $denganSatuan($luas, 'm²')],
+            ['ikon' => 'bed', 'label' => 'Kamar Tidur', 'nilai' => $this->kamar_tidur ?? '-'],
+            ['ikon' => 'bath', 'label' => 'Kamar Mandi', 'nilai' => $this->kamar_mandi ?? '-'],
+            ['ikon' => 'stairs', 'label' => 'Jumlah Lantai', 'nilai' => $this->jumlah_lantai ?? '-'],
+            ['ikon' => 'bolt', 'label' => 'Daya Listrik', 'nilai' => $denganSatuan($this->daya_listrik, 'VA')],
+            ['ikon' => 'certificate', 'label' => 'Sertifikat', 'nilai' => $this->sertifikat ?? '-'],
+        ];
+    }
+
+    // Tautan WhatsApp ke penjual dengan pesan awal
+    public function ambilTautanTanyaPenjual(): string
+    {
+        $nomorTujuan = preg_replace(['/\D/', '/^0/'], ['', '62'], $this->user->no_telp);
+        $pesanAwal = "Halo, saya tertarik dengan properti \"{$this->judul}\". Boleh minta detailnya?";
+
+        return "https://wa.me/{$nomorTujuan}?text=" . rawurlencode($pesanAwal);
+    }
 }

@@ -17,7 +17,18 @@
             <a href="{{ route('properti.index') }}" @class(['active' => request()->routeIs('properti.*')])>Property</a>
             <a href="{{ route('home') }}#kategori">Galery</a>
             <a href="#tentang">About Us</a>
-            <span class="auth"><a href="#" class="btn outline">Login</a><a href="#" class="btn">Register</a></span>
+            <span class="auth">
+                @auth
+                    <span>{{ auth()->user()->nama }}</span>
+                    <form method="post" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="btn outline">Logout</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="btn outline">Login</a>
+                    <a href="#" class="btn">Register</a>
+                @endauth
+            </span>
         </nav>
     </div>
 </header>

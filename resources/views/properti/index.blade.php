@@ -1,7 +1,15 @@
 @extends('layouts.app')
 
 @section('content')
+@php
+    [$judulHero, $sloganHero] = $kategoriTerpilih?->ambilTeksHero() ?? ($daftarProperti
+        ? ['Hasil Pencarian Properti', 'Properti yang sesuai dengan pencarian Anda.']
+        : ['Jelajahi Semua Properti', 'Pilih kategori yang sesuai dengan kebutuhan Anda.']);
+@endphp
+
 @include('partials.hero', [
+    'judulHero' => $judulHero,
+    'sloganHero' => $sloganHero,
     'tujuanPencarian' => route('properti.index'),
     'gambarHero' => $kategoriTerpilih?->gambar_url,
     'urlKembali' => $daftarProperti ? route('properti.index') : null,

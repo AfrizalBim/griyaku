@@ -47,7 +47,7 @@
             @else
                 <button class="fav" type="button" disabled title="Login untuk menyimpan favorit" aria-label="Login untuk menyimpan favorit"><x-icon.heart /></button>
             @endauth
-            <a href="#" class="btn">Detail</a>
+            <a href="{{ route('properti.detail', $properti) }}" class="btn">Detail</a>
         </div>
     </div>
 </article>
