@@ -25,7 +25,7 @@ return new class extends Migration
             $table->unsignedInteger('luas_tanah')->nullable();
             $table->unsignedInteger('luas_bangunan')->nullable();
             $table->unsignedTinyInteger('kamar_tidur')->nullable();
-            $table->unsignedTinyInteger('kamar_tidur')->nullable();
+            $table->unsignedTinyInteger('kamar_mandi')->nullable();
             $table->unsignedTinyInteger('jumlah_lantai')->nullable();
             $table->unsignedInteger('daya_listrik')->nullable();
             $table->unsignedTinyInteger('garasi')->nullable();
