@@ -26,7 +26,7 @@
             <button class="btn">Login</button>
         </form>
 
-        <p class="auth-switch">Belum Punya Akun ? <a href="#">Register</a></p>
+        <p class="auth-switch">Belum Punya Akun ? <a href="{{ route('register') }}">Register</a></p>
     </div>
 </section>
 @endsection

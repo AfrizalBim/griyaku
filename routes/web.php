@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\CaptchaController;
 use App\Http\Controllers\FavoritController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JadwalSurveiController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PropertiController;
+use App\Http\Controllers\RegisterController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -28,6 +30,14 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'prosesLogin'])
         ->middleware('throttle:5,1')
         ->name('login.proses');
+
+    Route::get('/register', [RegisterController::class, 'tampilkanFormRegister'])->name('register');
+    Route::post('/register', [RegisterController::class, 'prosesRegister'])
+        ->middleware('throttle:10,1,register')
+        ->name('register.proses');
+    Route::get('/captcha', [CaptchaController::class, 'tampilkanGambar'])
+        ->middleware('throttle:30,1,captcha')
+        ->name('captcha');
 });
 
 // Tamu diarahkan ke login dulu, lalu dikembalikan ke aksi ini

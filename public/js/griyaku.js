@@ -49,6 +49,20 @@
         });
     }
 
+    /* Ganti gambar captcha tanpa memuat ulang halaman */
+    function pasangGantiCaptcha() {
+        document.querySelectorAll('[data-ganti-captcha]').forEach((tombol) => {
+            tombol.addEventListener('click', () => {
+                const gambarCaptcha = document.getElementById(tombol.dataset.gantiCaptcha);
+
+                // Parameter waktu agar browser tidak memakai gambar lama
+                gambarCaptcha.src = `${gambarCaptcha.src.split('?')[0]}?t=${Date.now()}`;
+                document.getElementById('captcha').value = '';
+            });
+        });
+    }
+
+    pasangGantiCaptcha();
     pasangLihatPassword();
     pasangModal();
     pasangTombolMenu();

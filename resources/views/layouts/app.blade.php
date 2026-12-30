@@ -26,7 +26,7 @@
                     </form>
                 @else
                     <a href="{{ route('login') }}" class="btn outline">Login</a>
-                    <a href="#" class="btn">Register</a>
+                    <a href="{{ route('register') }}" class="btn">Register</a>
                 @endauth
             </span>
         </nav>

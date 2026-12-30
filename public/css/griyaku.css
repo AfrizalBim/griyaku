@@ -669,6 +669,64 @@ h2 {
     align-items: center;
 }
 
+/* ===== Register ===== */
+.auth-card.register-card {
+    max-width: 700px;
+}
+.register-card input {
+    width: 100%;
+    min-width: 0;
+}
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 30px;
+}
+.form-row > div {
+    display: flex;
+    flex-direction: column;
+}
+.register-card .form-error,
+.form-hint {
+    margin: -12px 4px 14px;
+}
+.form-hint {
+    font-size: 0.8rem;
+    color: var(--slate);
+}
+.form-hint + .form-error {
+    margin-top: -8px;
+}
+.captcha-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+}
+.captcha-box img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+.captcha-refresh {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    background: var(--soft);
+    color: var(--green);
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+@media (max-width: 639px) {
+    .form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 /* ===== Kartu properti ===== */
 .card {
     display: flex;

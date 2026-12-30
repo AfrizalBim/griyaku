@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kategori;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,7 +12,10 @@ class LoginController extends Controller
 {
     public function tampilkanFormLogin()
     {
-        return view('auth.login');
+        // Footer membutuhkan daftar kategori
+        return view('auth.login', [
+            'daftarKategori' => Kategori::ambilDenganJumlahProperti(),
+        ]);
     }
 
     public function prosesLogin(Request $request): RedirectResponse
