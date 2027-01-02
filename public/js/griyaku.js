@@ -273,19 +273,55 @@
         perbaruiLabel();
     }
 
-    /* Isian lokasi manual muncul saat memilih "Lainnya" */
+    /* Lokasi: pilih kabupaten/kota dulu, baru kecamatan */
     function pasangLokasiBaru() {
-        const pilihanLokasi = document.querySelector('[data-pilih-lokasi]');
+        const pilihanKota = document.querySelector('[data-pilih-kota]');
+        const pilihanKecamatan = document.querySelector('[data-pilih-lokasi]');
         const isianBaru = document.querySelector('[data-lokasi-baru]');
-        if (!pilihanLokasi || !isianBaru) return;
+        if (!pilihanKota || !pilihanKecamatan || !isianBaru) return;
+
+        const semuaKecamatan = [...pilihanKecamatan.options];
+        const { provinsi_baru: isianProvinsi, kota_baru: isianKota } = pilihanKota.form.elements;
 
         const perbaruiIsian = () => {
-            const manual = pilihanLokasi.value === 'lainnya';
+            const kotaBaru = pilihanKota.value === 'lainnya';
+            const manual = pilihanKecamatan.value === 'lainnya';
+
+            pilihanKecamatan.hidden = kotaBaru;
             isianBaru.hidden = !manual;
             isianBaru.disabled = !manual;
+            isianProvinsi.hidden = isianKota.hidden = !kotaBaru;
+
+            // Kota sudah dipilih: provinsi dan kota diisi otomatis
+            if (manual && !kotaBaru) {
+                const kota = pilihanKota.selectedOptions[0];
+                isianProvinsi.value = kota.dataset.provinsi ?? '';
+                isianKota.value = kota.dataset.nama ?? '';
+            }
         };
 
-        pilihanLokasi.addEventListener('change', perbaruiIsian);
+        // Hanya tampilkan kecamatan milik kota yang dipilih
+        const saringKecamatan = () => {
+            const terpilih = pilihanKecamatan.value;
+            const daftar = semuaKecamatan.filter(
+                (opsi) => !opsi.dataset.kota || opsi.dataset.kota === pilihanKota.value
+            );
+
+            pilihanKecamatan.replaceChildren(...daftar);
+            pilihanKecamatan.value = daftar.some((opsi) => opsi.value === terpilih) ? terpilih : '';
+            if (pilihanKota.value === 'lainnya') pilihanKecamatan.value = 'lainnya';
+            pilihanKecamatan.disabled = pilihanKota.value === '';
+        };
+
+        pilihanKota.addEventListener('change', () => {
+            isianProvinsi.value = isianKota.value = '';
+            pilihanKecamatan.value = '';
+            saringKecamatan();
+            perbaruiIsian();
+        });
+        pilihanKecamatan.addEventListener('change', perbaruiIsian);
+
+        saringKecamatan();
         perbaruiIsian();
     }
 

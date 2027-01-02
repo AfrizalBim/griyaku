@@ -44,21 +44,30 @@
             <div class="detail-info sell-fields">
                 <input type="text" name="judul" class="sell-title" value="{{ old('judul', $properti->judul) }}" placeholder="Judul" aria-label="Judul" maxlength="150" required>
                 <input type="text" name="alamat" value="{{ old('alamat', $properti->alamat) }}" placeholder="Alamat" aria-label="Alamat" maxlength="255" required>
-                <select name="kecamatan_id" aria-label="Lokasi" data-pilih-lokasi required>
-                    <option value="">Pilih kecamatan</option>
-                    @foreach ($daftarKecamatanPerKota as $namaKota => $daftarKecamatan)
-                        <optgroup label="{{ $namaKota }}">
-                            @foreach ($daftarKecamatan as $kecamatan)
-                                <option value="{{ $kecamatan->id }}" @selected(old('kecamatan_id', $properti->kecamatan_id) == $kecamatan->id)>{{ $kecamatan->nama }}</option>
-                            @endforeach
-                        </optgroup>
+                @php
+                    $kecamatanDipilih = (string) old('kecamatan_id', $properti->kecamatan_id);
+                    $kotaDipilih = (string) old('kota_id', $properti->kecamatan?->kota_id);
+                @endphp
+                <select name="kota_id" aria-label="Kota atau kabupaten" data-pilih-kota required>
+                    <option value="">Pilih kabupaten/kota</option>
+                    @foreach ($daftarKota as $kota)
+                        <option value="{{ $kota->id }}" data-nama="{{ $kota->nama }}" data-provinsi="{{ $kota->provinsi->nama }}" @selected($kotaDipilih === (string) $kota->id)>{{ $kota->nama }}</option>
                     @endforeach
-                    <option value="lainnya" @selected(old('kecamatan_id') === 'lainnya')>Lainnya (isi sendiri)</option>
+                    <option value="lainnya" @selected($kotaDipilih === 'lainnya')>Lainnya (isi sendiri)</option>
                 </select>
-                <fieldset class="lokasi-baru" data-lokasi-baru @if (old('kecamatan_id') !== 'lainnya') hidden disabled @endif>
+                <select name="kecamatan_id" aria-label="Kecamatan" data-pilih-lokasi required>
+                    <option value="">Pilih kecamatan</option>
+                    @foreach ($daftarKota as $kota)
+                        @foreach ($kota->kecamatan as $kecamatan)
+                            <option value="{{ $kecamatan->id }}" data-kota="{{ $kota->id }}" @selected($kecamatanDipilih === (string) $kecamatan->id)>{{ $kecamatan->nama }}</option>
+                        @endforeach
+                    @endforeach
+                    <option value="lainnya" @selected($kecamatanDipilih === 'lainnya')>Lainnya (isi sendiri)</option>
+                </select>
+                <fieldset class="lokasi-baru" data-lokasi-baru @if ($kecamatanDipilih !== 'lainnya') hidden disabled @endif>
                     <input type="text" name="provinsi_baru" value="{{ old('provinsi_baru') }}" placeholder="Provinsi, contoh: Jawa Timur" aria-label="Provinsi" maxlength="100" required>
-                    <input type="text" name="kota_baru" value="{{ old('kota_baru') }}" placeholder="Kota/Kabupaten, contoh: Kabupaten Nganjuk" aria-label="Kota atau kabupaten" maxlength="100" required>
-                    <input type="text" name="kecamatan_baru" value="{{ old('kecamatan_baru') }}" placeholder="Kecamatan" aria-label="Kecamatan" maxlength="100" required>
+                    <input type="text" name="kota_baru" value="{{ old('kota_baru') }}" placeholder="Kota/Kabupaten, contoh: Kabupaten Nganjuk" aria-label="Nama kota atau kabupaten" maxlength="100" required>
+                    <input type="text" name="kecamatan_baru" value="{{ old('kecamatan_baru') }}" placeholder="Kecamatan" aria-label="Nama kecamatan" maxlength="100" required>
                 </fieldset>
                 <select name="kategori_id" aria-label="Kategori" data-pilih-kategori required>
                     <option value="">Pilih kategori</option>

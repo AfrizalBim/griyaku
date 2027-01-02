@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kategori;
-use App\Models\Kecamatan;
+use App\Models\Kota;
 use App\Models\Properti;
 use App\Models\PropertiFoto;
 use App\Models\Provinsi;
@@ -116,9 +116,9 @@ class PropertikuController extends Controller
         return view('propertiku.form', [
             'properti' => $properti,
             'daftarKategori' => Kategori::ambilDenganJumlahProperti(),
-            'daftarKecamatanPerKota' => Kecamatan::with('kota')->orderBy('nama')->get()
-                ->groupBy(fn (Kecamatan $kecamatan) => $kecamatan->kota->nama)
-                ->sortKeys(),
+            'daftarKota' => Kota::with(['provinsi', 'kecamatan' => fn ($query) => $query->orderBy('nama')])
+                ->orderBy('nama')
+                ->get(),
             'daftarSertifikat' => self::PILIHAN_SERTIFIKAT,
             'maksimalFoto' => self::MAKSIMAL_FOTO,
         ]);
